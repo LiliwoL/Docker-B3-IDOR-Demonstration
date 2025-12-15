@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>HellFest 2026 - Tableau de bord</title>
+</head>
+<body>
+<h1>Bienvenue, {{ user.name }} !</h1>
+<h2>Vos billets :</h2>
+<ul>
+    {% for ticket_id in user.tickets %}
+    <li>
+        <a href="{{ url_for('ticket', ticket_id=ticket_id) }}">
+            Billet #{{ ticket_id }} ({{ tickets[ticket_id].type }})
+        </a>
+    </li>
+    {% endfor %}
+</ul>
+<p><a href="/">Déconnexion</a></p>
+</body>
+</html>

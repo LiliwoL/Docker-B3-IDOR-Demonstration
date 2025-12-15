@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>HellFest 2026 - Billet</title>
+</head>
+<body>
+<h1>Billet #{{ ticket.id }}</h1>
+<p><strong>Nom :</strong> {{ ticket.name }}</p>
+<p><strong>Type :</strong> {{ ticket.type }}</p>
+<img src="{{ url_for('static', filename=ticket.qrcode) }}" alt="QR Code">
+<p>
+    <a href="/dashboard/{{ get_username_by_name(ticket.name) }}">
+        Retour au tableau de bord
+    </a>
+</p>
+
+</body>
+</html>
